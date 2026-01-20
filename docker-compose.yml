@@ -1,0 +1,70 @@
+# LinkedIn Job Monitor Bot - Docker Compose Configuration
+# Production-ready deployment with data persistence
+
+version: '3.8'
+
+services:
+  linkedin-monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: linkedin-job-monitor
+    restart: unless-stopped
+    
+    # Environment variables
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - POLL_INTERVAL_MINUTES=${POLL_INTERVAL_MINUTES:-30}
+      - STATUS_UPDATE_INTERVAL_MINUTES=${STATUS_UPDATE_INTERVAL_MINUTES:-60}
+      - MONITOR_LOCATION=${MONITOR_LOCATION:-India}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - DATABASE_PATH=/app/data/jobs.db
+      - LOG_FILE=/app/logs/monitor.log
+    
+    # Persistent volumes for data and logs
+    volumes:
+      - linkedin_data:/app/data
+      - linkedin_logs:/app/logs
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.1'
+          memory: 64M
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "python", "main.py", "status"]
+      interval: 5m
+      timeout: 30s
+      retries: 3
+      start_period: 30s
+    
+    # Security options
+    security_opt:
+      - no-new-privileges:true
+    read_only: false
+
+# Named volumes for data persistence
+volumes:
+  linkedin_data:
+    driver: local
+  linkedin_logs:
+    driver: local
+
+# Optional: Network configuration
+networks:
+  default:
+    name: linkedin-monitor-network
