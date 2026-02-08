@@ -88,11 +88,61 @@ class Config:
         "Visa",
         "Mastercard",
         "PhonePe",
-        "Redhat"
+        "Fractal",
+        "Redhat",
+        "Honeywell",
+        "Optum",
+        "Wellsfargo",
+        "Swiggy",
+        "Zomato",
+        "Groww",
+        "Zoho",
+        "Coinbase",
+        "Adobe",
+        "Cred",
+        "Urban Company",
+        "Morgan Stanley",
+        "Zerodha"
     ]
     
     # Enable/disable company filtering
     FILTER_BY_COMPANY: bool = True
+    
+    # Companies to EXCLUDE - jobs from these companies will be ignored
+    EXCLUDED_COMPANIES: List[str] = [
+        "Infosys",
+        "Cognizant",
+        "TCS",
+        "Tata Consultancy",
+        "Wipro",
+        "HCL",
+        "Tech Mahindra",
+        "Capgemini",
+        "Accenture",
+        "Huspy",
+        "Scoutit",
+        "Dexter's Tech",
+        "Skillzenloop",
+        "Crossing Hurdles",
+        "Turing",
+        "SKOOLLAGE",
+        "RJMedex",
+        "Capgemini",
+        "Infrabyte Consulting",
+        "Foret Fragrance",
+        "Miamin Systems",
+        "Talentoindia - Jobs & Hiring Platform",
+        "BayOne Solutions",
+        "Quess IT Staffing",
+        "WEBBOOST SOLUTION IT SERVICES",
+        "Cafe Munnar",
+        "Uplers",
+        "HYrEzy Tech Solutions",
+        "EXL",
+        "BLUDIGIT TECHNOLOGIES",
+        "Inficore Soft",
+        "Viraaj HR Solutions Private Limited",
+    ]
     
     # Keywords to EXCLUDE from job titles (skip senior roles)
     EXCLUDED_TITLE_KEYWORDS: List[str] = [

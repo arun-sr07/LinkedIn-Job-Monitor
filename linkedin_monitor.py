@@ -15,7 +15,7 @@ from urllib.parse import urlencode
 from config import Config
 from database import JobDatabase
 from telegram_client import TelegramClient
-from job_parser import parse_jobs_response, validate_job_data, filter_jobs_by_location, filter_jobs_by_company, prioritize_jobs_by_company, filter_jobs_by_excluded_keywords, filter_easy_apply_jobs, filter_jobs_by_experience, parse_job_description
+from job_parser import parse_jobs_response, validate_job_data, filter_jobs_by_location, filter_jobs_by_company, prioritize_jobs_by_company, filter_jobs_by_excluded_keywords, filter_easy_apply_jobs, filter_jobs_by_experience, parse_job_description, filter_jobs_by_excluded_companies
 
 logger = logging.getLogger(__name__)
 
@@ -237,6 +237,10 @@ class LinkedInJobMonitor:
         
         # Filter out Easy Apply jobs
         filtered_jobs = filter_easy_apply_jobs(filtered_jobs)
+        
+        # Filter out excluded companies (Infosys, Cognizant, TCS, etc.)
+        if Config.EXCLUDED_COMPANIES:
+            filtered_jobs = filter_jobs_by_excluded_companies(filtered_jobs, Config.EXCLUDED_COMPANIES)
         
         # Filter by experience level (requires fetching job descriptions)
         if Config.ENABLE_EXPERIENCE_FILTER and filtered_jobs:

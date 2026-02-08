@@ -496,6 +496,46 @@ def filter_easy_apply_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return filtered
 
 
+def filter_jobs_by_excluded_companies(jobs: List[Dict[str, Any]], excluded_companies: List[str]) -> List[Dict[str, Any]]:
+    """
+    Filter out jobs from excluded companies.
+    
+    Args:
+        jobs: List of job dictionaries.
+        excluded_companies: List of company names to exclude (case-insensitive partial match).
+    
+    Returns:
+        Filtered list excluding jobs from those companies.
+    """
+    if not excluded_companies:
+        return jobs
+    
+    # Convert to lowercase for case-insensitive matching
+    excluded_lower = [c.lower() for c in excluded_companies]
+    filtered = []
+    excluded_count = 0
+    
+    for job in jobs:
+        company = job.get("company", "").lower()
+        
+        # Check if any excluded company matches
+        should_exclude = False
+        for excluded in excluded_lower:
+            if excluded in company or company in excluded:
+                should_exclude = True
+                logger.debug(f"❌ Excluded company: {job.get('company')} - {job.get('title')}")
+                excluded_count += 1
+                break
+        
+        if not should_exclude:
+            filtered.append(job)
+    
+    if excluded_count > 0:
+        logger.info(f"Filtered out {excluded_count} jobs from excluded companies, {len(filtered)} remaining")
+    
+    return filtered
+
+
 def filter_jobs_by_company(jobs: List[Dict[str, Any]], target_companies: List[str]) -> List[Dict[str, Any]]:
     """
     Filter jobs to only include those from target companies.
